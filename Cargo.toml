@@ -1,0 +1,97 @@
+[workspace]
+resolver = "2"
+members = [
+    "stackcheck-rs",
+    "crates/av-core",
+    "crates/file-scanner",
+    "crates/process-monitor",
+    "crates/memory-scanner",
+    "crates/signature-db",
+    "crates/realtime-protect",
+    "crates/scan-manager",
+    "crates/av-cli",
+    "crates/av-service",
+    "crates/av-gui",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["SecurityTeam"]
+license = "MIT"
+rust-version = "1.75"
+
+[workspace.dependencies]
+# 核心依赖
+tokio = { version = "1.36", features = ["full"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+thiserror = "2.0"
+anyhow = "1.0"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1.7", features = ["v4", "serde"] }
+dashmap = "6.0"
+crossbeam-channel = "0.5"
+rayon = "1.10"
+parking_lot = "0.12"
+bytes = "1.5"
+
+# Windows API
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_System_Threading",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_Memory",
+    "Win32_System_ProcessStatus",
+    "Win32_System_SystemInformation",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Services",
+    "Win32_System_IO",
+    "Win32_System_Kernel",
+    "Win32_System_WindowsProgramming",
+    "Win32_Networking_WinSock",
+    "Win32_System_Registry",
+] }
+
+# PE 分析与安全
+goblin = "0.9"
+sha2 = "0.10"
+md-5 = "0.10"
+hex = "0.4"
+memmap2 = "0.9"
+walkdir = "2.5"
+glob = "0.3"
+regex = "1.10"
+
+# 数据库与存储
+rusqlite = { version = "0.32", features = ["bundled"] }
+
+# CLI
+clap = { version = "4.5", features = ["derive"] }
+
+# GUI (Tauri)
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-build = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-shell = "2"
+
+# 内部 crate
+av-core = { path = "crates/av-core" }
+file-scanner = { path = "crates/file-scanner" }
+process-monitor = { path = "crates/process-monitor" }
+memory-scanner = { path = "crates/memory-scanner" }
+signature-db = { path = "crates/signature-db" }
+realtime-protect = { path = "crates/realtime-protect" }
+scan-manager = { path = "crates/scan-manager" }
+stackcheck = { path = "stackcheck-rs" }
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+strip = true
+panic = "abort"

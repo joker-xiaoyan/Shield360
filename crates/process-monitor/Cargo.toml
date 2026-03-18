@@ -1,0 +1,19 @@
+[package]
+name = "process-monitor"
+description = "进程监控引擎 - 进程创建/终止检测、DLL注入检测"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+av-core = { workspace = true }
+windows = { workspace = true }
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+chrono = { workspace = true }
+dashmap = { workspace = true }
+crossbeam-channel = { workspace = true }
+parking_lot = { workspace = true }

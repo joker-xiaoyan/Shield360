@@ -1,0 +1,23 @@
+[package]
+name = "realtime-protect"
+description = "实时防护引擎 - 文件系统监控、注册表保护、网络过滤"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+av-core = { workspace = true }
+file-scanner = { workspace = true }
+process-monitor = { workspace = true }
+memory-scanner = { workspace = true }
+signature-db = { workspace = true }
+windows = { workspace = true }
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+chrono = { workspace = true }
+dashmap = { workspace = true }
+crossbeam-channel = { workspace = true }
+parking_lot = { workspace = true }

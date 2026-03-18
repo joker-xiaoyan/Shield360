@@ -1,0 +1,23 @@
+[package]
+name = "scan-manager"
+description = "扫描管理器 - 统一调度文件扫描、内存扫描、进程监控"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+av-core = { workspace = true }
+file-scanner = { workspace = true }
+process-monitor = { workspace = true }
+memory-scanner = { workspace = true }
+signature-db = { workspace = true }
+realtime-protect = { workspace = true }
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+chrono = { workspace = true }
+uuid = { workspace = true }
+crossbeam-channel = { workspace = true }
+parking_lot = { workspace = true }

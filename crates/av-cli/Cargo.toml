@@ -1,0 +1,26 @@
+[package]
+name = "av-cli"
+description = "命令行界面 - 杀毒软件CLI控制台"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "shield360"
+path = "src/main.rs"
+
+[dependencies]
+av-core = { workspace = true }
+scan-manager = { workspace = true }
+signature-db = { workspace = true }
+realtime-protect = { workspace = true }
+process-monitor = { workspace = true }
+clap = { workspace = true }
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+chrono = { workspace = true }
+uuid = { workspace = true }
+crossbeam-channel = { workspace = true }

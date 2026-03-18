@@ -1,0 +1,26 @@
+# Build artifacts
+/target/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Temporary build/check logs
+*.err.txt
+*_err.txt
+*_out.txt
+*_errors*.txt
+check_*.txt
+gui_*.txt
+tauri_build_*.txt
+binstall_*.txt
+
+# Misc
+$null

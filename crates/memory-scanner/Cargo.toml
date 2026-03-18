@@ -1,0 +1,21 @@
+[package]
+name = "memory-scanner"
+description = "内存扫描引擎 - 集成StackCheck进行内存级威胁检测"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+av-core = { workspace = true }
+stackcheck = { workspace = true }
+signature-db = { workspace = true }
+windows = { workspace = true }
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+chrono = { workspace = true }
+dashmap = { workspace = true }
+regex = { workspace = true }
+hex = { workspace = true }

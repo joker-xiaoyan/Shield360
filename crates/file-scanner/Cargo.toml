@@ -1,0 +1,28 @@
+[package]
+name = "file-scanner"
+description = "静态文件扫描引擎 - PE分析、签名匹配、熵值检测"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+av-core = { workspace = true }
+signature-db = { workspace = true }
+goblin = { workspace = true }
+sha2 = { workspace = true }
+md5 = { package = "md-5", version = "0.10" }
+hex = { workspace = true }
+memmap2 = { workspace = true }
+walkdir = { workspace = true }
+glob = { workspace = true }
+regex = { workspace = true }
+rayon = { workspace = true }
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+chrono = { workspace = true }
+crossbeam-channel = { workspace = true }
+parking_lot = { workspace = true }
+bytes = { workspace = true }

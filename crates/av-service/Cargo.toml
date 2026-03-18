@@ -1,0 +1,24 @@
+[package]
+name = "av-service"
+description = "Windows服务守护进程 - 后台持续防护"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "shield360-svc"
+path = "src/main.rs"
+
+[dependencies]
+av-core = { workspace = true }
+scan-manager = { workspace = true }
+realtime-protect = { workspace = true }
+memory-scanner = { workspace = true }
+signature-db = { workspace = true }
+windows = { workspace = true }
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+chrono = { workspace = true }

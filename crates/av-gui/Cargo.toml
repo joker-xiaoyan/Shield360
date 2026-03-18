@@ -1,0 +1,33 @@
+[package]
+name = "av-gui"
+description = "Shield360 桌面GUI界面 - 类360杀毒风格"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "shield360-gui"
+path = "src/main.rs"
+
+[dependencies]
+av-core = { workspace = true }
+scan-manager = { workspace = true }
+signature-db = { workspace = true }
+realtime-protect = { workspace = true }
+process-monitor = { workspace = true }
+memory-scanner = { workspace = true }
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-shell = "2"
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+chrono = { workspace = true }
+uuid = { workspace = true }
+crossbeam-channel = { workspace = true }
+parking_lot = { workspace = true }
+tokio = { workspace = true }
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }

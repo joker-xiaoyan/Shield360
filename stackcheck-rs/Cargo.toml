@@ -1,0 +1,47 @@
+[package]
+name = "stackcheck"
+version = "1.0.0"
+edition = "2021"
+authors = ["StackCheck Contributors"]
+description = "Windows thread stack analysis tool for detecting suspicious code execution patterns"
+license = "MIT"
+readme = "README.md"
+keywords = ["security", "windows", "stack-analysis", "malware-detection"]
+categories = ["development-tools::debugging", "os::windows-apis"]
+
+[dependencies]
+# Windows API bindings
+windows = { version = "0.58", features = [
+    "Win32_Foundation",
+    "Win32_System_Threading",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_Memory",
+    "Win32_Security",
+    "Win32_System_ProcessStatus",
+    "Win32_System_Kernel",
+] }
+
+# Disassembly engine (pure Rust, no C dependency)
+iced-x86 = "1.21"
+
+# Command line parsing
+clap = { version = "4.5", features = ["derive"] }
+
+# JSON serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Error handling
+thiserror = "1.0"
+anyhow = "1.0"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
+
+[[bin]]
+name = "stackcheck"
+path = "src/main.rs"

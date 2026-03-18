@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shield360 - 智能安全防护</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- 自定义标题栏 -->
+    <header class="titlebar" data-tauri-drag-region>
+      <div class="titlebar-left">
+        <div class="logo">
+          <svg viewBox="0 0 32 32" width="24" height="24">
+            <path d="M16 2L4 8v8c0 7.7 5.1 14.9 12 16 6.9-1.1 12-8.3 12-16V8L16 2z" fill="#00d4aa" opacity="0.2"/>
+            <path d="M16 2L4 8v8c0 7.7 5.1 14.9 12 16 6.9-1.1 12-8.3 12-16V8L16 2z" fill="none" stroke="#00d4aa" stroke-width="1.5"/>
+            <path d="M13 16l2 2 4-5" fill="none" stroke="#00d4aa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="title-text">Shield360</span>
+        </div>
+      </div>
+      <div class="titlebar-right">
+        <button class="tb-btn" onclick="windowMinimize()">
+          <svg viewBox="0 0 12 12" width="12" height="12"><rect y="5" width="12" height="1.5" rx="0.75" fill="currentColor"/></svg>
+        </button>
+        <button class="tb-btn" onclick="windowMaximize()">
+          <svg viewBox="0 0 12 12" width="12" height="12"><rect x="1" y="1" width="10" height="10" rx="1" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+        </button>
+        <button class="tb-btn tb-close" onclick="windowClose()">
+          <svg viewBox="0 0 12 12" width="12" height="12"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 侧边导航栏 -->
+    <nav class="sidebar">
+      <ul>
+        <li class="nav-item active" data-page="home" onclick="showPage('home')">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+          <span>安全首页</span>
+        </li>
+        <li class="nav-item" data-page="scan" onclick="showPage('scan')">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span>病毒查杀</span>
+        </li>
+        <li class="nav-item" data-page="protection" onclick="showPage('protection')">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>实时防护</span>
+        </li>
+        <li class="nav-item" data-page="tools" onclick="showPage('tools')">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          <span>工具箱</span>
+        </li>
+        <li class="nav-item" data-page="history" onclick="showPage('history')">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+          <span>扫描记录</span>
+        </li>
+        <li class="nav-item" data-page="settings" onclick="showPage('settings')">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+          <span>设置</span>
+        </li>
+      </ul>
+      <div class="sidebar-footer">
+        <div class="engine-info">
+          <span class="version">v0.1.0</span>
+          <span class="powered">Rust + StackCheck</span>
+        </div>
+      </div>
+    </nav>
+
+    <!-- 主内容区域 -->
+    <main class="content">
+      <!-- ========== 安全首页 ========== -->
+      <section id="page-home" class="page active">
+        <div class="home-hero">
+          <div class="shield-circle" id="shield-circle">
+            <div class="shield-ring"></div>
+            <div class="shield-ring ring-2"></div>
+            <div class="shield-icon">
+              <svg viewBox="0 0 64 64" width="80" height="80">
+                <path d="M32 4L8 16v16c0 15.4 10.2 29.8 24 32 13.8-2.2 24-16.6 24-32V16L32 4z" fill="url(#shieldGrad)" opacity="0.15"/>
+                <path d="M32 4L8 16v16c0 15.4 10.2 29.8 24 32 13.8-2.2 24-16.6 24-32V16L32 4z" fill="none" stroke="url(#shieldGrad)" stroke-width="2"/>
+                <path id="shield-check" d="M24 32l5 5 10-12" fill="none" stroke="#00d4aa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <defs>
+                  <linearGradient id="shieldGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#00d4aa"/>
+                    <stop offset="100%" stop-color="#00b894"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <div class="shield-score" id="shield-score">安全</div>
+          </div>
+          <p class="shield-message" id="shield-message">您的电脑当前处于安全状态</p>
+        </div>
+
+        <div class="home-stats">
+          <div class="stat-card">
+            <div class="stat-icon stat-blue">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-value" id="stat-signatures">--</span>
+              <span class="stat-label">特征库签名</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon stat-green">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-value" id="stat-protection">--</span>
+              <span class="stat-label">防护状态</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon stat-orange">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-value" id="stat-threats">0</span>
+              <span class="stat-label">已拦截威胁</span>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon stat-purple">
+              <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-value" id="stat-processes">--</span>
+              <span class="stat-label">运行进程数</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="home-actions">
+          <button class="btn-primary btn-large" onclick="showPage('scan')">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            全面体检
+          </button>
+          <button class="btn-secondary btn-large" onclick="startQuickScan()">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13,2 3,14 12,14 11,22 21,10 12,10"/></svg>
+            快速扫描
+          </button>
+        </div>
+
+        <div class="home-last-scan" id="last-scan-info" style="display:none;">
+          <span class="last-scan-label">上次扫描：</span>
+          <span class="last-scan-time" id="last-scan-time"></span>
+        </div>
+      </section>
+
+      <!-- ========== 病毒查杀页 ========== -->
+      <section id="page-scan" class="page">
+        <div class="page-header">
+          <h2>病毒查杀</h2>
+          <p class="page-desc">选择扫描方式，全面检测系统安全</p>
+        </div>
+
+        <!-- 扫描选项 -->
+        <div class="scan-options" id="scan-options">
+          <div class="scan-card" onclick="startQuickScan()">
+            <div class="scan-card-icon quick">
+              <svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="#00d4aa" stroke-width="2"><polygon points="26,4 6,28 24,28 22,44 42,20 24,20"/></svg>
+            </div>
+            <h3>快速扫描</h3>
+            <p>扫描系统关键位置和运行中的进程，快速发现安全隐患</p>
+            <span class="scan-time">预计 1-3 分钟</span>
+          </div>
+
+          <div class="scan-card" onclick="startFullScan()">
+            <div class="scan-card-icon full">
+              <svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="#3498db" stroke-width="2"><circle cx="24" cy="24" r="20"/><path d="M24 4a20 20 0 0120 20" stroke-linecap="round"/><circle cx="24" cy="24" r="12"/><circle cx="24" cy="24" r="4" fill="#3498db"/></svg>
+            </div>
+            <h3>全盘扫描</h3>
+            <p>深度扫描所有磁盘、进程和内存，全面检测每个角落</p>
+            <span class="scan-time">预计 10-30 分钟</span>
+          </div>
+
+          <div class="scan-card" onclick="openCustomScan()">
+            <div class="scan-card-icon custom">
+              <svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="#e67e22" stroke-width="2"><path d="M8 6h24l8 8v28a2 2 0 01-2 2H8a2 2 0 01-2-2V8a2 2 0 012-2z"/><polyline points="32,6 32,14 40,14"/><line x1="16" y1="22" x2="32" y2="22"/><line x1="16" y1="28" x2="32" y2="28"/><line x1="16" y1="34" x2="24" y2="34"/></svg>
+            </div>
+            <h3>自定义扫描</h3>
+            <p>选择特定文件、目录或进程进行针对性安全扫描</p>
+            <span class="scan-time">时间取决于目标大小</span>
+          </div>
+        </div>
+
+        <!-- 自定义扫描面板 -->
+        <div class="custom-scan-panel" id="custom-scan-panel" style="display:none;">
+          <div class="panel-header">
+            <h3>自定义扫描</h3>
+            <button class="btn-text" onclick="closeCustomScan()">返回</button>
+          </div>
+          <div class="custom-options">
+            <div class="custom-option">
+              <label>扫描文件</label>
+              <div class="input-group">
+                <input type="text" id="custom-file-path" placeholder="选择或输入文件路径..." />
+                <button class="btn-small" onclick="browseFile()">浏览</button>
+                <button class="btn-primary btn-small" onclick="scanCustomFile()">扫描</button>
+              </div>
+            </div>
+            <div class="custom-option">
+              <label>扫描目录</label>
+              <div class="input-group">
+                <input type="text" id="custom-dir-path" placeholder="选择或输入目录路径..." />
+                <button class="btn-small" onclick="browseDir()">浏览</button>
+                <button class="btn-primary btn-small" onclick="scanCustomDir()">扫描</button>
+              </div>
+            </div>
+            <div class="custom-option">
+              <label>扫描进程 (PID)</label>
+              <div class="input-group">
+                <input type="number" id="custom-pid" placeholder="输入进程PID..." />
+                <button class="btn-primary btn-small" onclick="scanCustomProcess()">扫描</button>
+                <button class="btn-small" onclick="scanAllProcesses()">扫描全部进程</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 扫描进度 -->
+        <div class="scan-progress" id="scan-progress" style="display:none;">
+          <div class="progress-animation">
+            <div class="scan-radar">
+              <div class="radar-ring"></div>
+              <div class="radar-sweep"></div>
+              <div class="radar-center"></div>
+            </div>
+          </div>
+          <div class="progress-info">
+            <h3 id="scan-progress-title">正在扫描...</h3>
+            <div class="progress-bar">
+              <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="progress-details">
+              <span id="scan-current-item">准备中...</span>
+            </div>
+            <div class="progress-stats">
+              <div class="pstat">
+                <span class="pstat-value" id="pstat-files">0</span>
+                <span class="pstat-label">已扫描文件</span>
+              </div>
+              <div class="pstat">
+                <span class="pstat-value" id="pstat-total">--</span>
+                <span class="pstat-label">待扫描总数</span>
+              </div>
+              <div class="pstat">
+                <span class="pstat-value" id="pstat-processes">0</span>
+                <span class="pstat-label">已扫描进程</span>
+              </div>
+              <div class="pstat">
+                <span class="pstat-value" id="pstat-threats">0</span>
+                <span class="pstat-label">发现威胁</span>
+              </div>
+              <div class="pstat">
+                <span class="pstat-value" id="pstat-time">0s</span>
+                <span class="pstat-label">已用时间</span>
+              </div>
+            </div>
+            <button class="btn-danger" onclick="cancelScan()">取消扫描</button>
+          </div>
+        </div>
+
+        <!-- 扫描结果 -->
+        <div class="scan-result" id="scan-result" style="display:none;">
+          <div class="result-header" id="result-header">
+            <div class="result-icon safe" id="result-icon">
+              <svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="#00d4aa" stroke-width="3"><circle cx="24" cy="24" r="20"/><path d="M16 24l5 5 10-12"/></svg>
+            </div>
+            <div class="result-summary">
+              <h3 id="result-title">扫描完成</h3>
+              <p id="result-desc">未发现安全威胁，您的电脑很安全！</p>
+            </div>
+          </div>
+          <div class="result-stats">
+            <div class="rstat"><span class="rstat-value" id="rstat-files">0</span><span class="rstat-label">扫描文件</span></div>
+            <div class="rstat"><span class="rstat-value" id="rstat-processes">0</span><span class="rstat-label">扫描进程</span></div>
+            <div class="rstat"><span class="rstat-value" id="rstat-threats">0</span><span class="rstat-label">发现威胁</span></div>
+            <div class="rstat"><span class="rstat-value" id="rstat-time">0s</span><span class="rstat-label">用时</span></div>
+          </div>
+
+          <!-- 威胁列表 -->
+          <div class="threat-list" id="threat-list" style="display:none;">
+            <h4>⚠️ 发现以下威胁</h4>
+            <div id="threats-container"></div>
+          </div>
+
+          <div class="result-actions">
+            <button class="btn-primary" onclick="showScanOptions()">返回</button>
+            <button class="btn-secondary" onclick="showPage('history')">查看历史</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 实时防护页 ========== -->
+      <section id="page-protection" class="page">
+        <div class="page-header">
+          <h2>实时防护</h2>
+          <p class="page-desc">全方位保护您的系统安全</p>
+        </div>
+
+        <div class="protection-main-toggle">
+          <div class="protection-status" id="protection-main-status">
+            <div class="protection-icon" id="protection-icon">
+              <svg viewBox="0 0 64 64" width="64" height="64">
+                <path d="M32 4L8 16v16c0 15.4 10.2 29.8 24 32 13.8-2.2 24-16.6 24-32V16L32 4z" fill="none" stroke="#00d4aa" stroke-width="2.5" opacity="0.3"/>
+                <path d="M32 4L8 16v16c0 15.4 10.2 29.8 24 32 13.8-2.2 24-16.6 24-32V16L32 4z" fill="url(#protGrad)" opacity="0.1"/>
+                <path id="prot-check" d="M24 32l5 5 10-12" fill="none" stroke="#00d4aa" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                <defs><linearGradient id="protGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#00d4aa"/><stop offset="100%" stop-color="#00b894"/></linearGradient></defs>
+              </svg>
+            </div>
+            <div>
+              <h3 id="protection-title">实时防护已关闭</h3>
+              <p id="protection-desc">开启后将持续监控文件变更和进程活动</p>
+            </div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="protection-toggle" onchange="toggleProtection()" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="protection-features">
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#00d4aa" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/></svg>
+            </div>
+            <div class="feature-info">
+              <h4>文件实时监控</h4>
+              <p>监控文件系统变更，新建和修改的文件自动扫描</p>
+            </div>
+            <label class="switch small">
+              <input type="checkbox" id="feature-file" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#3498db" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <div class="feature-info">
+              <h4>进程行为监控</h4>
+              <p>监控进程创建和行为，识别可疑程序活动</p>
+            </div>
+            <label class="switch small">
+              <input type="checkbox" id="feature-process" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#e67e22" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+            </div>
+            <div class="feature-info">
+              <h4>内存堆栈分析</h4>
+              <p>StackCheck 引擎实时分析内存堆栈，检测注入和篡改</p>
+            </div>
+            <label class="switch small">
+              <input type="checkbox" id="feature-memory" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 工具箱页 ========== -->
+      <section id="page-tools" class="page">
+        <div class="page-header">
+          <h2>工具箱</h2>
+          <p class="page-desc">安全工具和系统管理</p>
+        </div>
+
+        <div class="tools-grid">
+          <div class="tool-card" onclick="showQuarantinePanel()">
+            <div class="tool-icon" style="background:rgba(248,81,73,0.1);color:#f85149;">
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+            </div>
+            <h4>隔离区管理</h4>
+            <p>查看、恢复或删除已隔离的威胁文件</p>
+          </div>
+
+          <div class="tool-card" onclick="showWhitelistPanel()">
+            <div class="tool-icon" style="background:rgba(0,212,170,0.1);color:#00d4aa;">
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+            </div>
+            <h4>信任区管理</h4>
+            <p>管理白名单文件、目录和进程</p>
+          </div>
+
+          <div class="tool-card" onclick="showStartupPanel()">
+            <div class="tool-icon" style="background:rgba(52,152,219,0.1);color:#3498db;">
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5,3 19,12 5,21"/></svg>
+            </div>
+            <h4>启动项管理</h4>
+            <p>查看系统开机自启动程序</p>
+          </div>
+
+          <div class="tool-card" onclick="showProtectionLog()">
+            <div class="tool-icon" style="background:rgba(230,126,34,0.1);color:#e67e22;">
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14,2 14,8 20,8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            </div>
+            <h4>防护日志</h4>
+            <p>查看实时防护拦截记录</p>
+          </div>
+
+          <div class="tool-card" onclick="showPage('history')">
+            <div class="tool-icon" style="background:rgba(52,152,219,0.1);color:#3498db;">
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+            </div>
+            <h4>扫描记录</h4>
+            <p>查看历史扫描结果</p>
+          </div>
+
+          <div class="tool-card" onclick="showProcessList()">
+            <div class="tool-icon" style="background:rgba(155,89,182,0.1);color:#9b59b6;">
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <h4>进程管理</h4>
+            <p>查看并扫描运行中的进程</p>
+          </div>
+
+          <div class="tool-card" onclick="showSigDbPanel()">
+            <div class="tool-icon" style="background:rgba(0,212,170,0.1);color:#00d4aa;">
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+            </div>
+            <h4>特征库管理</h4>
+            <p>查看和更新病毒特征库</p>
+          </div>
+
+          <div class="tool-card" onclick="showAddHashPanel()">
+            <div class="tool-icon" style="background:rgba(230,126,34,0.1);color:#e67e22;">
+              <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+            </div>
+            <h4>添加签名</h4>
+            <p>手动添加恶意文件哈希签名</p>
+          </div>
+        </div>
+
+        <!-- 进程列表面板 -->
+        <div class="panel-overlay" id="process-panel" style="display:none;">
+          <div class="panel-box">
+            <div class="panel-header"><h3>运行中的进程</h3><button class="btn-text" onclick="closePanel('process-panel')">关闭</button></div>
+            <div class="panel-body" id="process-list-body">
+              <p class="loading-text">加载中...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 特征库面板 -->
+        <div class="panel-overlay" id="sigdb-panel" style="display:none;">
+          <div class="panel-box">
+            <div class="panel-header"><h3>特征库信息</h3><button class="btn-text" onclick="closePanel('sigdb-panel')">关闭</button></div>
+            <div class="panel-body" id="sigdb-body">
+              <p class="loading-text">加载中...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 添加签名面板 -->
+        <div class="panel-overlay" id="addhash-panel" style="display:none;">
+          <div class="panel-box">
+            <div class="panel-header"><h3>添加哈希签名</h3><button class="btn-text" onclick="closePanel('addhash-panel')">关闭</button></div>
+            <div class="panel-body">
+              <div class="form-group">
+                <label>威胁名称</label>
+                <input type="text" id="hash-name" placeholder="例如: Trojan.Win64.CobaltStrike" />
+              </div>
+              <div class="form-group">
+                <label>SHA256 哈希</label>
+                <input type="text" id="hash-value" placeholder="输入 SHA256 哈希值..." />
+              </div>
+              <div class="form-group">
+                <label>威胁类别</label>
+                <select id="hash-category">
+                  <option value="Trojan">木马</option>
+                  <option value="Virus">病毒</option>
+                  <option value="Backdoor">后门</option>
+                  <option value="Ransomware">勒索软件</option>
+                  <option value="Rootkit">Rootkit</option>
+                  <option value="Spyware">间谍软件</option>
+                  <option value="Unknown" selected>未知</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>严重等级</label>
+                <select id="hash-severity">
+                  <option value="Critical">危急</option>
+                  <option value="High">高危</option>
+                  <option value="Medium" selected>中危</option>
+                  <option value="Low">低危</option>
+                </select>
+              </div>
+              <button class="btn-primary" onclick="addHashSignature()" style="width:100%;margin-top:12px;">添加签名</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 隔离区管理面板 -->
+        <div class="panel-overlay" id="quarantine-panel" style="display:none;">
+          <div class="panel-box panel-wide">
+            <div class="panel-header">
+              <h3>🔒 隔离区管理</h3>
+              <div>
+                <button class="btn-danger btn-small" onclick="clearAllQuarantine()" style="margin-right:8px;">清空隔离区</button>
+                <button class="btn-text" onclick="closePanel('quarantine-panel')">关闭</button>
+              </div>
+            </div>
+            <div class="panel-body" id="quarantine-body">
+              <p class="loading-text">加载中...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 白名单管理面板 -->
+        <div class="panel-overlay" id="whitelist-panel" style="display:none;">
+          <div class="panel-box panel-wide">
+            <div class="panel-header">
+              <h3>🛡️ 信任区管理</h3>
+              <button class="btn-text" onclick="closePanel('whitelist-panel')">关闭</button>
+            </div>
+            <div class="panel-body" id="whitelist-body">
+              <p class="loading-text">加载中...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 启动项管理面板 -->
+        <div class="panel-overlay" id="startup-panel" style="display:none;">
+          <div class="panel-box panel-wide">
+            <div class="panel-header">
+              <h3>⚡ 启动项管理</h3>
+              <button class="btn-text" onclick="closePanel('startup-panel')">关闭</button>
+            </div>
+            <div class="panel-body" id="startup-body">
+              <p class="loading-text">加载中...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 防护日志面板 -->
+        <div class="panel-overlay" id="protlog-panel" style="display:none;">
+          <div class="panel-box panel-wide">
+            <div class="panel-header">
+              <h3>📋 实时防护日志</h3>
+              <button class="btn-text" onclick="closePanel('protlog-panel')">关闭</button>
+            </div>
+            <div class="panel-body" id="protlog-body">
+              <p class="loading-text">加载中...</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 扫描记录页 ========== -->
+      <section id="page-history" class="page">
+        <div class="page-header">
+          <h2>扫描记录</h2>
+          <p class="page-desc">查看历史扫描结果和威胁检测记录</p>
+        </div>
+        <div class="history-list" id="history-list">
+          <div class="empty-state">
+            <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="#555" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg>
+            <p>暂无扫描记录</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== 设置页 ========== -->
+      <section id="page-settings" class="page">
+        <div class="page-header">
+          <h2>设置</h2>
+          <p class="page-desc">配置扫描引擎和防护参数</p>
+        </div>
+
+        <div class="settings-sections" id="settings-sections">
+          <div class="settings-group">
+            <h3>扫描引擎</h3>
+            <div class="setting-item">
+              <div class="setting-info"><label>最大扫描文件大小</label><p>超过此大小的文件将被跳过</p></div>
+              <div class="setting-control"><input type="number" id="cfg-max-file-size" value="500" min="1" max="10240" /> <span>MB</span></div>
+            </div>
+            <div class="setting-item">
+              <div class="setting-info"><label>扫描线程数</label><p>并行扫描的线程数量</p></div>
+              <div class="setting-control"><input type="number" id="cfg-scan-threads" value="4" min="1" max="32" /></div>
+            </div>
+            <div class="setting-item">
+              <div class="setting-info"><label>启发式分析</label><p>通过行为模式识别未知威胁</p></div>
+              <div class="setting-control">
+                <label class="switch small"><input type="checkbox" id="cfg-heuristic" checked /><span class="slider"></span></label>
+              </div>
+            </div>
+            <div class="setting-item">
+              <div class="setting-info"><label>启发式敏感度</label><p>1(最低) - 5(最高)，越高越敏感但可能误报</p></div>
+              <div class="setting-control"><input type="range" id="cfg-sensitivity" min="1" max="5" value="3" /><span id="cfg-sensitivity-val">3</span></div>
+            </div>
+          </div>
+
+          <div class="settings-group">
+            <h3>内存扫描 (StackCheck)</h3>
+            <div class="setting-item">
+              <div class="setting-info"><label>启用内存扫描</label><p>使用 StackCheck 引擎检测内存中的恶意行为</p></div>
+              <div class="setting-control">
+                <label class="switch small"><input type="checkbox" id="cfg-memory" checked /><span class="slider"></span></label>
+              </div>
+            </div>
+            <div class="setting-item">
+              <div class="setting-info"><label>堆栈扫描深度</label><p>分析线程堆栈的最大深度</p></div>
+              <div class="setting-control"><input type="number" id="cfg-stack-depth" value="10" min="1" max="100" /></div>
+            </div>
+            <div class="setting-item">
+              <div class="setting-info"><label>定期扫描间隔</label><p>自动内存扫描间隔，0为禁用</p></div>
+              <div class="setting-control"><input type="number" id="cfg-periodic" value="300" min="0" /> <span>秒</span></div>
+            </div>
+          </div>
+
+          <div class="settings-group">
+            <h3>自动处置策略</h3>
+            <div class="setting-item">
+              <div class="setting-info"><label>发现威胁时</label><p>检测到恶意文件后的自动处理方式</p></div>
+              <div class="setting-control">
+                <select id="cfg-auto-action">
+                  <option value="AlertOnly">仅告警</option>
+                  <option value="Quarantine" selected>自动隔离</option>
+                  <option value="Delete">自动删除</option>
+                  <option value="Block">阻止执行</option>
+                  <option value="AskUser">询问用户</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="settings-actions">
+            <button class="btn-primary" onclick="saveSettings()">保存设置</button>
+            <button class="btn-secondary" onclick="loadSettings()">重置</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast 通知 -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
